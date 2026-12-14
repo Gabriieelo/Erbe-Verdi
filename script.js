@@ -1,5 +1,5 @@
-const SUPABASE_URL = 'https://cfkucfmwbbpqyeehiknh.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNma3VjZm13YmJwcXllZWhpa25oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA4MjAyMDYsImV4cCI6MjA5NjM5NjIwNn0.gIYLsWQigFkVQisfXnWcWeOVjToHRIoD5HlPqOF3zM4';
+const SUPABASE_URL = 'https://qvnlgindnzdbofzciphs.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_IxwoDwI8pf3UKzoXcScITw_1WILGX33';
 
 async function supabaseFetch(endpoint, options = {}) {
   const url = `${SUPABASE_URL}${endpoint}`;
@@ -21,7 +21,7 @@ async function supabaseFetch(endpoint, options = {}) {
 }
 
 async function insertProduct(product) {
-  return supabaseFetch('/rest/v1/products', {
+  return supabaseFetch('/rest/v1/productos', {
     method: 'POST',
     body: JSON.stringify(product),
     headers: { 'Prefer': 'return=minimal' },
@@ -29,22 +29,22 @@ async function insertProduct(product) {
 }
 
 async function getProducts() {
-  return supabaseFetch('/rest/v1/products?select=*');
+  return supabaseFetch('/rest/v1/productos?select=*');
 }
 
 async function getProduct(id) {
-  const products = await supabaseFetch(`/rest/v1/products?id=eq.${id}&select=*`);
+  const products = await supabaseFetch(`/rest/v1/productos?id=eq.${id}&select=*`);
   return products.length > 0 ? products[0] : null;
 }
 
 async function deleteProduct(id) {
-  return supabaseFetch(`/rest/v1/products?id=eq.${id}`, {
+  return supabaseFetch(`/rest/v1/productos?id=eq.${id}`, {
     method: 'DELETE',
   });
 }
 
 async function updateProduct(id, updates) {
-  return supabaseFetch(`/rest/v1/products?id=eq.${id}`, {
+  return supabaseFetch(`/rest/v1/productos?id=eq.${id}`, {
     method: 'PATCH',
     body: JSON.stringify(updates),
   });

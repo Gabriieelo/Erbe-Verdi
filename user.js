@@ -26,9 +26,13 @@ async function registerUser(name, mail, password) {
 }
 
 async function loginUser(mail, password) {
-  const users = await supabaseFetch(
-    `/rest/v1/users?mail=eq.${encodeURIComponent(mail)}&password=eq.${encodeURIComponent(password)}&select=*`
-  );
+  const users = await supabaseFetch('/rest/v1/rpc/login_user', {
+    method: 'POST',
+    body: JSON.stringify({
+      p_mail: mail.trim(),
+      p_password: password,
+    }),
+  });
   return users.length > 0 ? users[0] : null;
 }
 
